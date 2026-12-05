@@ -3,41 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>クリックゲーム</title>
+  <title>みんなで協力！オンライン連打</title>
   <style>
     body {
       font-family: sans-serif;
       text-align: center;
       background-color: #1a1a2e;
       color: white;
-      margin-top: 80px;
+      margin-top: 60px;
     }
-    h1 { font-size: 2rem; }
-    #score { font-size: 3rem; color: #00ffcc; margin: 20px 0; }
+    #total-score { font-size: 4rem; color: #00ffcc; margin: 20px 0; font-weight: bold; }
     button {
       font-size: 1.5rem;
-      padding: 15px 40px;
+      padding: 20px 50px;
       background-color: #e94560;
       color: white;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
     }
     button:active { transform: scale(0.95); }
   </style>
 </head>
 <body>
-  <h1>連打ゲーム！</h1>
-  <p>ボタンを押してスコアを増やそう</p>
-  <div id="score">0</div>
-  <button onclick="addScore()">クリック！</button>
+  <h1>みんなで協力！世界合計クリック数</h1>
+  <p>他の人が押すとリアルタイムで数字が増えます</p>
+  <div id="total-score">読み込み中...</div>
+  <button id="click-btn">クリック！</button>
 
-  <script>
-    let count = 0;
-    function addScore() {
-      count++;
-      document.getElementById('score').innerText = count;
-    }
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getDatabase, ref, runTransaction, onValue } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAbPdFTGWOcvtHDEgBFAUkbyH4lM7iSt4c",
+      authDomain: "https://firebaseapp.com",
+      databaseURL: "https://firebasedatabase.app",
+      projectId: "bvgobbb",
+      storageBucket: "bvgobbb.firebasestorage.app",
+      messagingSenderId: "439901106915",
+      appId: "1:439901106915:web:965d30dd7e6c4c9370cbd6",
+      measurementId: "G-7H9BWZ0R47"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const countRef = ref(db, 'global_clicks');
+
+    // データベースの数字が変わったら自動で画面を更新
+    onValue(countRef, (snapshot) => {
+      const val = snapshot.val() || 0;
+      document.getElementById('total-score').innerText = val;
+    });
+
+    // ボタンを押したらデータベースの数字を+1する
+    document.getElementById('click-btn').addEventListener('click', () => {
+      runTransaction(countRef, (currentValue) => {
+        return (currentValue || 0) + 1;
+      });
+    });
   </script>
 </body>
 </html>
