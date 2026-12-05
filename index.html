@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クリックゲーム</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #1a1a2e;
+      color: white;
+      margin-top: 80px;
+    }
+    h1 { font-size: 2rem; }
+    #score { font-size: 3rem; color: #00ffcc; margin: 20px 0; }
+    button {
+      font-size: 1.5rem;
+      padding: 15px 40px;
+      background-color: #e94560;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.95); }
+  </style>
+</head>
+<body>
+  <h1>連打ゲーム！</h1>
+  <p>ボタンを押してスコアを増やそう</p>
+  <div id="score">0</div>
+  <button onclick="addScore()">クリック！</button>
+
+  <script>
+    let count = 0;
+    function addScore() {
+      count++;
+      document.getElementById('score').innerText = count;
+    }
+  </script>
+</body>
+</html>
